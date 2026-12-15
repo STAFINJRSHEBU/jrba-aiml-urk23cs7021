@@ -1,5 +1,6 @@
 import pandas as pd
 import pytest
+from pathlib import Path
 import ml_utils
 import prep
 import tickets
@@ -138,7 +139,8 @@ def test_top_words_and_predict_ticket():
 def test_prep_main_uses_tmp_path(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     (tmp_path / "data").mkdir()
-    pd.DataFrame(prep.load_raw("C:/Users/stafi/Downloads/aiml/data/customers.csv")).to_csv(
+    source = Path(__file__).resolve().parents[1] / "data" / "customers.csv"
+    pd.DataFrame(prep.load_raw(source)).to_csv(
         tmp_path / "data/customers.csv", index=False
     )
     assert prep.main(["data/customers.csv"]) == 0
