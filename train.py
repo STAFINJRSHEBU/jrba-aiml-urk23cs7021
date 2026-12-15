@@ -28,6 +28,7 @@ def split_data(df, features=FEATURES):
     )
 
 
+# AI-assisted (Gemini), checked by me.
 def build_pipeline(model, numeric=NUMERIC, categorical=CATEGORICAL):
     preprocessor = ColumnTransformer([
         ("numbers", Pipeline([
@@ -51,6 +52,7 @@ def evaluate(pipe, X_test, y_test):
     }
 
 
+# AI-assisted (Gemini), checked by me.
 def group_report(y_true, y_pred, groups):
     data = pd.DataFrame({"actual": y_true, "predicted": y_pred, "group": groups})
     rows = []

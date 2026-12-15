@@ -38,6 +38,7 @@ def train_and_evaluate(df):
     return model, metrics, X_test, y_test
 
 
+# AI-assisted (Gemini), checked by me.
 def top_words(model, category, n=5):
     vectorizer = model.named_steps["tfidf"]
     classifier = model.named_steps["nb"]
@@ -48,6 +49,7 @@ def top_words(model, category, n=5):
     return [word for word, _ in ranked[:n]]
 
 
+# AI-assisted (Gemini), checked by me.
 def predict_ticket(model, text, min_confidence=0.5):
     probabilities = model.predict_proba([text])[0]
     category_index = probabilities.argmax()

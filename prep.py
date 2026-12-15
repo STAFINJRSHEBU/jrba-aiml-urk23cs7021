@@ -9,6 +9,7 @@ def load_raw(path):
     return pd.read_csv(path, dtype=str, keep_default_na=False)
 
 
+# AI-assisted (Gemini), checked by me.
 def clean_customers(raw):
     df = raw.copy()
     df = df.apply(lambda column: column.map(lambda value: value.strip() if isinstance(value, str) else value))

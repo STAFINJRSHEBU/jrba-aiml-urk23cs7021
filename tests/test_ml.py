@@ -37,7 +37,7 @@ def test_encode_labels():
         ml_utils.encode_labels(["maybe"])
 
 
-def test_encode_labels_input_not_mutated(customers):
+def test_clean_customers_input_not_mutated(customers):
     original = customers.copy()
     prep.clean_customers(customers)
     pd.testing.assert_frame_equal(customers, original)
@@ -136,6 +136,7 @@ def test_top_words_and_predict_ticket():
     assert tickets.predict_ticket(model, "hello")[0] == "needs_human"
 
 
+# AI-assisted (Gemini), checked by me.
 def test_prep_main_uses_tmp_path(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     (tmp_path / "data").mkdir()
